@@ -4,6 +4,10 @@
 
 同步只增不删：不会卸载或覆盖你已经有的插件；版本对不上、缺少文件、本机多出来的插件只做标记提醒，不自动处理。
 
+> **测试阶段**：Git 仓库中转同步、SSH 直连同步目前仍处于测试阶段，接口和行为可能调整；日常快速同步请优先使用复制码。
+>
+> **产品定位**：本产品最初就是为「用复制码快速同步双端可兼容的插件」而设计的；Git 中转和 SSH 是后来补充的高级通道，不是主线。
+
 ## 功能
 
 - **同步码**：面板里复制，另一台主机粘贴导入
@@ -11,7 +15,7 @@
 - **部分选择 / 全选**：导入后默认选中同步码里的插件，可以手动取消或加选
 - **逐项结果**：每个插件的成功/失败都会列出来，失败项带报错尾巴，可一键重试
 - **状态条**：输入框上方显示「待同步 N 项 / 同步失败 N 项 / 插件已同步」
-- **高级通道**：Git 私有仓中转、SSH 直连（推送 / 拉取 / 拉远端清单）
+- **高级通道（测试阶段）**：Git 私有仓中转、SSH 直连（推送 / 拉取 / 拉远端清单）
 - **使用引导**：面板里的「使用引导」有完整步骤
 - **电脑端设置页**：设置 → 插件同步，导入同步码、勾选安装、配置 Git 中转和 SSH
 
@@ -38,7 +42,7 @@ dsh plugin --profile web add ./dshgochajiantongbucha
 1. 在 A 主机打开「插件同步」，选中要同步的插件（或全选），点**复制同步码**
 2. 到 B 主机打开「插件同步」，把同步码粘进输入框，点**导入同步码**
 3. 列表会默认选中同步码里的插件；不需要的可以点掉
-4. 点确认框的**应用所选**，后台开始安装
+4. 点确认框的**下载并安装**，后台开始安装
 5. 面板会显示逐项结果；失败项点**重试失败项**
 6. 装完后重启一次引擎让新插件加载
 
@@ -50,7 +54,7 @@ dsh plugin --profile web add ./dshgochajiantongbucha
 
 1. 粘贴同步码，点**导入同步码**
 2. 在插件列表里勾选要安装的项（默认选中同步码里的插件）
-3. 点**安装选中**，下方显示任务状态
+3. 点**下载并安装**，下方显示任务状态
 4. 在同一页填写 **Git 中转**（仓库地址 / 分支 / 目录）和 **SSH**（主机 / 端口 / 用户 / 私钥 / profile），点**保存配置**
 
 Windows 上支持同步码导入和安装；安装任务由 Node 直接执行，不依赖 `/bin/sh`。Git 中转和 SSH 推/拉暂不支持 Windows。
@@ -147,3 +151,7 @@ other, and missing plugins install automatically.
 Add-only: it never uninstalls or overwrites existing plugins. Conflicts and
 missing files are reported as warnings. Advanced transports: a private Git relay
 or direct SSH.
+
+**Status note:** the Git relay and SSH sync channels are still in testing and may
+change. The product was originally designed for fast sync-code transfer of
+plugins that work on both phone and desktop — prefer sync codes for everyday use.
