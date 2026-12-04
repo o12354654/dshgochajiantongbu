@@ -1,0 +1,77 @@
+{
+  "name": "local-plugin-sync",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "main": "lib/index.js",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "插件同步",
+      "en": "Plugin sync"
+    },
+    "icon": "refresh",
+    "contributes": {
+      "composer.actions": [
+        {
+          "id": "open-sync",
+          "label": {
+            "zh": "插件同步",
+            "en": "Sync"
+          },
+          "icon": "refresh",
+          "effect": {
+            "type": "open",
+            "page": "panel:sync"
+          }
+        }
+      ],
+      "composer.strip": [
+        {
+          "id": "pending",
+          "icon": "refresh",
+          "panel": "sync"
+        }
+      ],
+      "panels": [
+        {
+          "id": "sync",
+          "title": {
+            "zh": "插件同步",
+            "en": "Plugin sync"
+          },
+          "icon": "refresh",
+          "placement": [
+            "session.tab",
+            "features"
+          ],
+          "presentation": "page"
+        },
+        {
+          "id": "guide",
+          "title": {
+            "zh": "同步引导",
+            "en": "Sync guide"
+          },
+          "icon": "book",
+          "placement": [
+            "features"
+          ],
+          "presentation": "page"
+        }
+      ]
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://gitee.com/o12354654/dshgochajiantongbucha.git"
+  }
+}
