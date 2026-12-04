@@ -1,0 +1,27 @@
+name: sync-upstream
+
+on:
+  schedule:
+    - cron: "0 20 * * *"      # 每天 UTC 20:00，即北京时间 4:00
+  workflow_dispatch:           # 也可以在 Actions 页手动点一下
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Merge upstream
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://gitee.com/o12354654/dshgochajiantongbucha.git
+          git fetch upstream main
+          git merge upstream/main --no-edit
+          git push origin HEAD
