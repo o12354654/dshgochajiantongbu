@@ -1,4 +1,4 @@
-# dsh-go 插件同步（local-plugin-sync）
+# dsh-go 插件同步（dsh-go-plugin-sync）
 
 在 dsh-go 手机 App 里，把一台主机的插件清单打包成一串**同步码**，到另一台主机粘贴，就能自动安装缺少的插件。
 
@@ -19,10 +19,13 @@
 需要 dsh-go 手机 App（建议 1.6.1+）和本机 DSH 引擎。
 
 ```sh
-# 方式一：直接从 Gitee 安装
+# 方式一：从 npm 安装
+dsh plugin --profile web add dsh-go-plugin-sync
+
+# 方式二：直接从 Gitee 安装
 dsh plugin --profile web add git+https://gitee.com/o12354654/dshgochajiantongbucha.git
 
-# 方式二：克隆到本地再安装
+# 方式三：克隆到本地再安装
 git clone https://gitee.com/o12354654/dshgochajiantongbucha.git
 dsh plugin --profile web add ./dshgochajiantongbucha
 ```
@@ -123,7 +126,7 @@ node "$DSH_HOME/skills/dsh-go-plugin/kit/bin/check.mjs" . --load
 
 ## English
 
-`local-plugin-sync` moves a dsh-go plugin set between hosts with a compact sync
+`dsh-go-plugin-sync` moves a dsh-go plugin set between hosts with a compact sync
 code. Copy the code on one host, paste it into the Plugin sync panel on the
 other, and missing plugins install automatically.
 

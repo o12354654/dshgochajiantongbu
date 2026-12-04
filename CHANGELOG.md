@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 — 2026-12-04
+
+- 包名改为 `dsh-go-plugin-sync`，发布到 npm
+- 安装：`dsh plugin --profile web add dsh-go-plugin-sync`
+- 其余功能与 0.3.0 相同
+
 ## 0.3.0 — 2026-12-04
 
 - 新增网页版同步页面：`http://<DSH 地址>:<端口>/local-plugin-sync/`
