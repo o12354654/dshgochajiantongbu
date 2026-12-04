@@ -45,11 +45,13 @@ dsh plugin --profile web add ./dshgochajiantongbucha
 
 ## 网页版（电脑）
 
-电脑上的 DSH Web 可以直接打开内置同步页面，不需要 dsh-go 桥接：
+电脑上的 DSH Web 可以直接打开内置同步页面，不需要 dsh-go 桥接。装好插件并重启 DSH 后，打开**插件**页，进入「插件同步」详情，点标题旁的**打开插件同步网页**，会在浏览器新标签页打开：
 
 ```text
-http://<DSH 地址>:<端口>/local-plugin-sync/
+http://<DSH 地址>:<端口>/dsh-go-plugin-sync/
 ```
+
+地址就是当前 DSH Web 的地址和端口（例如 `http://127.0.0.1:3080/dsh-go-plugin-sync/`）。旧地址 `/local-plugin-sync/` 会自动跳转过来。
 
 页面提供和手机端一样的发送/接收：
 
@@ -57,6 +59,8 @@ http://<DSH 地址>:<端口>/local-plugin-sync/
 2. 在另一台打开同一页面，把同步码粘进输入框，点**导入同步码**
 3. 默认选中同步码里的插件，可以取消；点**安装选中**
 4. 页面下方显示任务状态和逐项结果
+
+如果页面返回 401：用已经登录 DSH 的同一个浏览器打开；如果返回 404：确认插件已启用并重启过 DSH。
 
 注意：电脑上装完插件后同样要重启一次 DSH。
 
