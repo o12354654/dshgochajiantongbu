@@ -1,6 +1,6 @@
 {
   "name": "dsh-go-plugin-sync",
-  "version": "0.4.5",
+  "version": "0.4.6",
   "type": "module",
   "main": "lib/index.js",
   "dsh": {
@@ -80,12 +80,14 @@
     "type": "git",
     "url": "https://gitee.com/o12354654/dshgochajiantongbucha.git"
   },
-  "description": "dsh-go 插件同步：用同步码在手机与电脑之间安装 dsh-go / Cordis 插件；支持 Git 中转与 SSH。",
+  "description": "用同步码在 dsh-go 双端快速安装、同步可兼容的插件；Git 中转与 SSH 为测试阶段高级通道。",
   "keywords": [
     "dsh",
     "dsh-plugin",
     "dsh-go",
-    "plugin-sync"
+    "plugin-sync",
+    "cordis",
+    "sync-code"
   ],
   "homepage": "https://gitee.com/o12354654/dshgochajiantongbucha",
   "files": [
