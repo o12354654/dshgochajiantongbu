@@ -1,7 +1,8 @@
 {
   "name": "dsh-go-plugin-sync",
-  "version": "0.4.9",
+  "version": "0.5.0",
   "type": "module",
+  "license": "MIT",
   "main": "lib/index.js",
   "dsh": {
     "bundle": {
@@ -16,7 +17,7 @@
     }
   },
   "engines": {
-    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+    "dsh": ">=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-rc.1 <0.3.0-0"
   },
   "dshGo": {
     "v": 1,
@@ -78,7 +79,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://gitee.com/o12354654/dshgochajiantongbucha.git"
+    "url": "https://github.com/o12354654/dshgochajiantongbu.git"
   },
   "description": "用同步码在 dsh-go 双端快速安装、同步可兼容的插件；Git 中转与 SSH 为测试阶段高级通道。",
   "keywords": [
