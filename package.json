@@ -1,12 +1,18 @@
 {
-  "name": "local-plugin-sync",
-  "version": "0.3.0",
-  "private": true,
+  "name": "dsh-go-plugin-sync",
+  "version": "0.4.6",
   "type": "module",
   "main": "lib/index.js",
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
     }
   },
   "engines": {
@@ -73,5 +79,26 @@
   "repository": {
     "type": "git",
     "url": "https://gitee.com/o12354654/dshgochajiantongbucha.git"
+  },
+  "description": "用同步码在 dsh-go 双端快速安装、同步可兼容的插件；Git 中转与 SSH 为测试阶段高级通道。",
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "dsh-go",
+    "plugin-sync",
+    "cordis",
+    "sync-code"
+  ],
+  "homepage": "https://gitee.com/o12354654/dshgochajiantongbucha",
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
   }
 }

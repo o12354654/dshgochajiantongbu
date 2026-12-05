@@ -1,8 +1,12 @@
-# dsh-go 插件同步（local-plugin-sync）
+# dsh-go 插件同步（dsh-go-plugin-sync）
 
 在 dsh-go 手机 App 里，把一台主机的插件清单打包成一串**同步码**，到另一台主机粘贴，就能自动安装缺少的插件。
 
 同步只增不删：不会卸载或覆盖你已经有的插件；版本对不上、缺少文件、本机多出来的插件只做标记提醒，不自动处理。
+
+> **测试阶段**：Git 仓库中转同步、SSH 直连同步目前仍处于测试阶段，接口和行为可能调整；日常快速同步请优先使用复制码。
+>
+> **产品定位**：本产品最初就是为「用复制码快速同步双端可兼容的插件」而设计的；Git 中转和 SSH 是后来补充的高级通道，不是主线。
 
 ## 功能
 
@@ -11,18 +15,22 @@
 - **部分选择 / 全选**：导入后默认选中同步码里的插件，可以手动取消或加选
 - **逐项结果**：每个插件的成功/失败都会列出来，失败项带报错尾巴，可一键重试
 - **状态条**：输入框上方显示「待同步 N 项 / 同步失败 N 项 / 插件已同步」
-- **高级通道**：Git 私有仓中转、SSH 直连（推送 / 拉取 / 拉远端清单）
+- **高级通道（测试阶段）**：Git 私有仓中转、SSH 直连（推送 / 拉取 / 拉远端清单）
 - **使用引导**：面板里的「使用引导」有完整步骤
+- **电脑端设置页**：设置 → 插件同步，导入同步码、勾选安装、配置 Git 中转和 SSH
 
 ## 安装
 
 需要 dsh-go 手机 App（建议 1.6.1+）和本机 DSH 引擎。
 
 ```sh
-# 方式一：直接从 Gitee 安装
+# 方式一：从 npm 安装
+dsh plugin --profile web add dsh-go-plugin-sync
+
+# 方式二：直接从 Gitee 安装
 dsh plugin --profile web add git+https://gitee.com/o12354654/dshgochajiantongbucha.git
 
-# 方式二：克隆到本地再安装
+# 方式三：克隆到本地再安装
 git clone https://gitee.com/o12354654/dshgochajiantongbucha.git
 dsh plugin --profile web add ./dshgochajiantongbucha
 ```
@@ -34,28 +42,40 @@ dsh plugin --profile web add ./dshgochajiantongbucha
 1. 在 A 主机打开「插件同步」，选中要同步的插件（或全选），点**复制同步码**
 2. 到 B 主机打开「插件同步」，把同步码粘进输入框，点**导入同步码**
 3. 列表会默认选中同步码里的插件；不需要的可以点掉
-4. 点确认框的**应用所选**，后台开始安装
+4. 点确认框的**下载并安装**，后台开始安装
 5. 面板会显示逐项结果；失败项点**重试失败项**
 6. 装完后重启一次引擎让新插件加载
 
 两端第一次都要手动装一次本插件，之后就能复制粘贴。
 
-## 网页版（电脑）
+## 电脑端（设置页）
 
-电脑上的 DSH Web 可以直接打开内置同步页面，不需要 dsh-go 桥接：
+电脑上的 DSH 不需要 dsh-go 桥接，也不需要打开网页。装好插件并重启 DSH 后，打开 **设置 → 插件同步**，直接在里面完成：
 
-```text
-http://<DSH 地址>:<端口>/local-plugin-sync/
-```
+1. 粘贴同步码，点**导入同步码**
+2. 在插件列表里勾选要安装的项（默认选中同步码里的插件）
+3. 点**下载并安装**，下方显示任务状态
+4. 在同一页填写 **Git 中转**（仓库地址 / 分支 / 目录）和 **SSH**（主机 / 端口 / 用户 / 私钥 / profile），点**保存配置**
 
-页面提供和手机端一样的发送/接收：
-
-1. 勾选要同步的插件，点**复制同步码**
-2. 在另一台打开同一页面，把同步码粘进输入框，点**导入同步码**
-3. 默认选中同步码里的插件，可以取消；点**安装选中**
-4. 页面下方显示任务状态和逐项结果
+Windows 上支持同步码导入和安装；安装任务由 Node 直接执行，不依赖 `/bin/sh`。Git 中转和 SSH 推/拉暂不支持 Windows。
 
 注意：电脑上装完插件后同样要重启一次 DSH。
+
+## 插件类型与方向
+
+同步时会标出插件的运行环境：
+
+- **手机原生**：只有 `dshGo`，只能在手机端用
+- **两端可用**：同时有 `dshGo` 和 `dsh.bundle`
+- **电脑/网页**：只有 Cordis/网页半侧，手机能装但没有原生界面
+
+导入时按方向判断：
+
+- 手机的同步码给电脑：手机原生插件标为不支持，不安装
+- 电脑的同步码给手机：电脑/网页插件标为“无原生界面”，默认不选中，可手动勾选
+- 两端可用的插件正常预选和安装
+
+同步码、文件清单、Git 中转、SSH 都使用同一套类型判断；SSH 拉远端清单会同时看手机原生目录和 profile 里的 Cordis bundle。
 
 ## 只增不删
 
@@ -100,6 +120,7 @@ http://<DSH 地址>:<端口>/local-plugin-sync/
 - Cordis 插件可能依赖 DSH 版本或平台，装不上会进失败清单
 - 不同步插件的启用状态和插件配置
 - 首次两端都要手动安装本插件
+- Windows 只支持同步码安装；Git 中转和 SSH 暂不支持
 
 ## 安全
 
@@ -123,10 +144,14 @@ node "$DSH_HOME/skills/dsh-go-plugin/kit/bin/check.mjs" . --load
 
 ## English
 
-`local-plugin-sync` moves a dsh-go plugin set between hosts with a compact sync
+`dsh-go-plugin-sync` moves a dsh-go plugin set between hosts with a compact sync
 code. Copy the code on one host, paste it into the Plugin sync panel on the
 other, and missing plugins install automatically.
 
 Add-only: it never uninstalls or overwrites existing plugins. Conflicts and
 missing files are reported as warnings. Advanced transports: a private Git relay
 or direct SSH.
+
+**Status note:** the Git relay and SSH sync channels are still in testing and may
+change. The product was originally designed for fast sync-code transfer of
+plugins that work on both phone and desktop — prefer sync codes for everyday use.

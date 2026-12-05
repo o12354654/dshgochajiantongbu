@@ -1,4 +1,4 @@
 # id: any unique id; name: must equal "name" in package.json.
 - insert:
-    - id: local-plugin-sync
-      name: local-plugin-sync
+    - id: dsh-go-plugin-sync
+      name: dsh-go-plugin-sync
