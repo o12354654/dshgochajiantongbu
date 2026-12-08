@@ -1,6 +1,6 @@
 {
   "name": "dsh-go-plugin-sync",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "type": "module",
   "license": "MIT",
   "main": "lib/index.js",
@@ -81,7 +81,7 @@
     "type": "git",
     "url": "https://github.com/o12354654/dshgochajiantongbu.git"
   },
-  "description": "用同步码在 dsh-go 双端快速安装、同步可兼容的插件；Git 中转与 SSH 为测试阶段高级通道。",
+  "description": "用同步码在 dsh-go 双端快速安装、同步可兼容的插件；大清单可用清单文件在电脑间搬运。",
   "keywords": [
     "dsh",
     "dsh-plugin",

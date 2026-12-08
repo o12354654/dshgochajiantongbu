@@ -4,20 +4,18 @@
 
 同步只增不删：不会卸载或覆盖你已经有的插件；版本对不上、缺少文件、本机多出来的插件只做标记提醒，不自动处理。
 
-> **测试阶段**：Git 仓库中转同步、SSH 直连同步目前仍处于测试阶段，接口和行为可能调整；日常快速同步请优先使用复制码。
->
-> **产品定位**：本产品最初就是为「用复制码快速同步双端可兼容的插件」而设计的；Git 中转和 SSH 是后来补充的高级通道，不是主线。
+> **同步方式**：手机↔手机、手机↔电脑、电脑↔电脑都用**同步码**；清单太大装不进同步码时，电脑端设置页可导出/导入**清单文件**（JSON），用微信或网盘搬运。
 
 ## 功能
 
 - **同步码**：面板里复制，另一台主机粘贴导入
-- **自动解析安装来源**：优先用同步码里的文件，其次用本机/中转里的文件，最后按 `包名@版本` 从 npm 安装
+- **自动解析安装来源**：优先用同步码里的文件，其次用本机已有文件，最后按 `包名@版本` 从 npm 安装
 - **部分选择 / 全选**：导入后默认选中同步码里的插件，可以手动取消或加选
 - **逐项结果**：每个插件的成功/失败都会列出来，失败项带报错尾巴，可一键重试
 - **状态条**：输入框上方显示「待同步 N 项 / 同步失败 N 项 / 插件已同步」
-- **高级通道（测试阶段）**：Git 私有仓中转、SSH 直连（推送 / 拉取 / 拉远端清单）
+- **清单文件（可选）**：电脑端设置页可导出/导入 `plugin-sync-manifest.json`，搬运同步码装不下的大清单
 - **使用引导**：面板里的「使用引导」有完整步骤
-- **电脑端设置页**：设置 → 插件同步，导入同步码、勾选安装、配置 Git 中转和 SSH
+- **电脑端设置页**：设置 → 插件同步，导入同步码、勾选安装、导出/导入清单文件
 
 ## 安装
 
@@ -55,9 +53,9 @@ dsh plugin --profile web add ./dshgochajiantongbucha
 1. 粘贴同步码，点**导入同步码**
 2. 在插件列表里勾选要安装的项（默认选中同步码里的插件）
 3. 点**下载并安装**，下方显示任务状态
-4. 在同一页填写 **Git 中转**（仓库地址 / 分支 / 目录）和 **SSH**（主机 / 端口 / 用户 / 私钥 / profile），点**保存配置**
+4. 清单太大、装不进同步码时：点**导出清单文件**存成 JSON，在另一台电脑点**导入清单文件**
 
-Windows 上支持同步码导入和安装；安装任务由 Node 直接执行，不依赖 `/bin/sh`。Git 中转和 SSH 推/拉暂不支持 Windows。
+Windows 上同步码和清单文件都能用来安装；安装任务由 Node 直接执行，不依赖 `/bin/sh`。
 
 注意：电脑上装完插件后同样要重启一次 DSH。
 
@@ -71,9 +69,9 @@ Windows 上支持同步码导入和安装；安装任务由 Node 直接执行，
 
 插件的运行环境仍会标出：手机原生（只有 `dshGo`）、两端可用（同时有 `dshGo` 和 `dsh.bundle`）、电脑/网页（只有 Cordis/网页半侧）。
 
-四种组合都能同步：电脑↔电脑、手机↔手机、电脑↔手机（双向）。Git 中转与 SSH 属电脑↔电脑通道。
+四种组合都能同步：电脑↔电脑、手机↔手机、电脑↔手机（双向）。
 
-同步码、文件清单、Git 中转、SSH 都使用同一套类型判断；SSH 拉远端清单会同时看手机原生目录和 profile 里的 Cordis bundle。
+同步码与清单文件都使用同一套类型判断：手机原生插件在电脑端标为不支持；电脑/网页插件在手机端标为「来自另一端」；两端可用的插件正常预选。
 
 ## 只增不删
 
@@ -83,53 +81,34 @@ Windows 上支持同步码导入和安装；安装任务由 Node 直接执行，
 - 本机有、清单没有：标「清单里没有」，只提示
 - 缺少文件且没有安装来源：标「缺文件」，只提示
 
-## 高级配置
+## 清单文件（可选）
 
-在工作区新建 `plugin-sync-config.json`（电脑端设置页保存 Git 中转 / SSH 配置时会写到这个路径；手机端不提供这两个通道）：
+同步码上限约 6000 字符，装不下的大清单可以用文件搬：
 
-```json
-{
-  "relay": {
-    "repo": "https://gitee.com/you/dsh-plugins.git",
-    "branch": "main",
-    "dir": "dsh-go-plugins"
-  },
-  "ssh": {
-    "host": "192.168.1.10",
-    "port": 22,
-    "user": "root",
-    "identity": "",
-    "remoteHome": "~/.dsh",
-    "dshPath": "dsh",
-    "nodePath": "node",
-    "profile": "web"
-  }
-}
-```
+1. 电脑端 设置 → 插件同步，点**导出清单文件**，得到 `plugin-sync-manifest.json`
+2. 用微信 / 网盘 / 局域网把文件传到另一台电脑
+3. 另一台电脑打开同一页，点**导入清单文件**，勾选后**下载并安装**
 
-- `relay`：电脑端可读写的 Git 仓库，设置页里可以「推送中转 / 拉取中转」
-- `ssh`：本机引擎直连远端 DSH 主机；`identity` 填私钥路径，留空则用 ssh agent
-- SSH 只支持密钥或 agent，不保存密码；Git 用系统凭据（HTTPS 令牌或 SSH 密钥）
-- 手机端只做同步码：dsh-go 面板不提供 Git 中转 / SSH 的配置与执行入口，这两个通道仅在电脑端使用
+清单文件是一份可读的 JSON（`{ "v": 1, "plugins": [...] }`），能直接打开查看和 diff；它只含插件清单与文本文件，不含密钥。手机端不提供文件导入导出，请用同步码。
 
 ## 限制
 
-- **不能复用 DSH Remote 的加密通道**：DSH Remote 下 App 只能开关插件，安装/卸载要到远端那台机器执行；插件同步走同步码、Git 中转或 SSH
+- **不能复用 DSH Remote 的加密通道**：DSH Remote 下 App 只能开关插件，安装/卸载要到远端那台机器执行；插件同步走同步码或清单文件
 - 同步码（v3 紧凑编码）上限约 6000 字符；太长会自动退化成「只带清单」，再按 npm 版本安装
 - Cordis 插件可能依赖 DSH 版本或平台，装不上会进失败清单
 - 不同步插件的启用状态和插件配置
 - 首次两端都要手动安装本插件
-- Windows 只支持同步码安装；Git 中转和 SSH 暂不支持
+- Windows 上用同步码/清单文件安装均可；手机端只做同步码
 
 ## 安全
 
 - 只粘贴可信来源的同步码：插件代码会在本机运行
-- 同步码只包含插件的文本文件，不含密钥
+- 同步码与清单文件只包含插件清单和文本文件，不含密钥
 - 写入插件目录时不会覆盖已经存在的目录
 
 ## 兼容性
 
-- dsh-go App：1.6.1+（面板输入框使用 v2 视图）
+- dsh-go App：1.6.1+（已在 1.7.0 上按原生插件协议 v1 核对）
 - DSH：0.2.2-rc.1
 - dsh-go 桥接：0.4.0
 
@@ -148,9 +127,8 @@ code. Copy the code on one host, paste it into the Plugin sync panel on the
 other, and missing plugins install automatically.
 
 Add-only: it never uninstalls or overwrites existing plugins. Conflicts and
-missing files are reported as warnings. Advanced transports: a private Git relay
-or direct SSH.
+missing files are reported as warnings.
 
-**Status note:** the Git relay and SSH sync channels are still in testing and may
-change. The product was originally designed for fast sync-code transfer of
-plugins that work on both phone and desktop — prefer sync codes for everyday use.
+For lists too large for a sync code, the desktop settings page can export and
+import a `plugin-sync-manifest.json` file; move that file by chat or cloud drive.
+Phones use sync codes as usual.
