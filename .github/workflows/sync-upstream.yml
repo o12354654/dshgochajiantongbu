@@ -24,7 +24,7 @@ jobs:
       - name: Sync from Gitee
         env:
           GITEE_USER: o12354654
-          GITEE_TOKEN: b6aae8df85c6baec09ab450a7c1f867f
+          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
           GIT_TERMINAL_PROMPT: "0"
         run: |
           set -e
