@@ -23,16 +23,12 @@ jobs:
 
       - name: Sync from Gitee
         env:
-          GITEE_USER: o12354654
-          GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
           GIT_TERMINAL_PROMPT: "0"
         run: |
           set -e
-          if [ -z "$GITEE_TOKEN" ]; then
-            echo "::error::缺少 GITEE_TOKEN"; exit 1
-          fi
 
-          UPSTREAM_URL="https://${GITEE_USER}:${GITEE_TOKEN}@gitee.com/o12354654/dshgochajiantongbucha.git"
+          # Gitee 仓库是公开的，匿名 https 即可读取，不需要任何令牌。
+          UPSTREAM_URL="https://gitee.com/o12354654/dshgochajiantongbucha.git"
           git remote add upstream "$UPSTREAM_URL"
           git fetch upstream main --prune
 
