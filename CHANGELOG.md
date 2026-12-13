@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.3 — 2026-12-13
+
+### 兼容
+- 适配 Harness/DSH 0.3.0 及以上：`engines.dsh` 去掉 `<0.3.0-0` 上限，改为 `>=0.2.1-rc.2 <0.2.2-0 || >=0.2.2-rc.1`，0.3.0 系列（含 rc）与后续版本均可安装
+- 按 0.3.0-rc.1 逐项核对所用宿主 API：`connection.admit()` / `connection.authentication`、`webServer.register()`、`settings.section`、`pluginManager.installBundle` 均保持兼容，同步逻辑无需改动
+- 更新鉴权门与 README 兼容性说明的版本表述
+
 ## 0.6.2 — 2026-12-09
 
 ### 改进
