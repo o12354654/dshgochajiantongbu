@@ -7,13 +7,26 @@
 
   var tabsEl = document.getElementById('industry-tabs');
   var searchEl = document.getElementById('search');
+  var versionEl = document.getElementById('dsh-version');
+  var onlyCompatibleEl = document.getElementById('only-compatible');
   var countEl = document.getElementById('result-count');
   var cardsEl = document.getElementById('cards');
   var emptyEl = document.getElementById('empty');
   var toastEl = document.getElementById('toast');
+  var SR = window.SemverRange || { satisfies: function () { return null; } };
 
   var activeIndustry = '__all__';
   var toastTimer = null;
+
+  // 版本号与"只看适配"存本地，下次打开自动带上
+  try {
+    versionEl.value = localStorage.getItem('dsh-market-version') || '';
+    onlyCompatibleEl.checked = localStorage.getItem('dsh-market-only') !== '0';
+  } catch (e) {}
+
+  function compat(s) {
+    return SR.satisfies((versionEl.value || '').trim(), s.dsh);
+  }
 
   function toast(msg) {
     toastEl.textContent = msg;
@@ -24,12 +37,21 @@
     }, 2200);
   }
 
+  // 先按搜索词 + 兼容过滤，再按行业分组；tab 计数与卡片列表保持同口径
+  function baseFiltered() {
+    var keyword = (searchEl.value || '').trim().toLowerCase();
+    return solutions.filter(function (s) {
+      if (onlyCompatibleEl.checked && compat(s) === false) return false;
+      return matches(s, keyword);
+    });
+  }
+
   function renderTabs() {
     tabsEl.innerHTML = '';
-    var all = makeTab('全部方案', '__all__', solutions.length);
-    tabsEl.appendChild(all);
+    var base = baseFiltered();
+    tabsEl.appendChild(makeTab('全部方案', '__all__', base.length));
     industries.forEach(function (ind) {
-      var n = solutions.filter(function (s) {
+      var n = base.filter(function (s) {
         return s.industry === ind.id;
       }).length;
       tabsEl.appendChild(makeTab(ind.name || ind.id, ind.id, n));
@@ -63,10 +85,9 @@
   function render() {
     var keyword = (searchEl.value || '').trim().toLowerCase();
     var list = solutions.filter(function (s) {
-      return (
-        (activeIndustry === '__all__' || s.industry === activeIndustry) &&
-        matches(s, keyword)
-      );
+      if (activeIndustry !== '__all__' && s.industry !== activeIndustry) return false;
+      if (onlyCompatibleEl.checked && compat(s) === false) return false;
+      return matches(s, keyword);
     });
 
     countEl.textContent = '共 ' + list.length + ' 个方案';
@@ -91,6 +112,18 @@
     badge.textContent = s.industryName;
     head.appendChild(h2);
     head.appendChild(badge);
+    if (s.dsh) {
+      var c = compat(s);
+      var vb = document.createElement('span');
+      vb.className = 'ver-badge ' + (c === true ? 'ok' : c === false ? 'bad' : 'unknown');
+      vb.textContent = c === true ? '适配 DSH ' + s.dsh : c === false ? '需 DSH ' + s.dsh + '（当前不适配）' : 'DSH ' + s.dsh;
+      head.appendChild(vb);
+    } else {
+      var vb2 = document.createElement('span');
+      vb2.className = 'ver-badge unknown';
+      vb2.textContent = '不限版本';
+      head.appendChild(vb2);
+    }
     card.appendChild(head);
 
     var summary = document.createElement('p');
@@ -132,13 +165,28 @@
     });
     card.appendChild(ul);
 
+    var meta = document.createElement('div');
+    meta.className = 'card-meta';
+    if (s.pluginCount != null) {
+      var pc = document.createElement('span');
+      pc.textContent = s.pluginCount + ' 个插件';
+      meta.appendChild(pc);
+    }
+    if (s.updated) {
+      var up = document.createElement('span');
+      up.textContent = '更新 ' + s.updated;
+      meta.appendChild(up);
+    }
+    if (meta.childNodes.length) card.appendChild(meta);
+
     var actions = document.createElement('div');
     actions.className = 'card-actions';
 
     var dl = document.createElement('a');
     dl.className = 'btn primary';
     dl.href = s.downloadUrl || '../solutions/' + s.file;
-    dl.download = '';
+    dl.target = '_blank';
+    dl.rel = 'noreferrer';
     dl.textContent = '下载方案 JSON';
     actions.appendChild(dl);
 
@@ -172,5 +220,18 @@
 
   renderTabs();
   render();
-  searchEl.addEventListener('input', render);
+  searchEl.addEventListener('input', function () {
+    renderTabs();
+    render();
+  });
+  versionEl.addEventListener('input', function () {
+    try { localStorage.setItem('dsh-market-version', versionEl.value.trim()); } catch (e) {}
+    renderTabs();
+    render();
+  });
+  onlyCompatibleEl.addEventListener('change', function () {
+    try { localStorage.setItem('dsh-market-only', onlyCompatibleEl.checked ? '1' : '0'); } catch (e) {}
+    renderTabs();
+    render();
+  });
 })();

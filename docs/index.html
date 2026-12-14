@@ -27,9 +27,17 @@
         <input
           id="search"
           type="search"
-          placeholder="搜索方案名、简介、标签或插件名…"
+          placeholder="搜索方案名、简介、标签、行业或插件名…"
           autocomplete="off"
         />
+        <input
+          id="dsh-version"
+          type="text"
+          placeholder="你的 DSH 版本，如 0.2.2-rc.5（留空显示全部）"
+          autocomplete="off"
+          aria-label="DSH 版本"
+        />
+        <label class="compat-only"><input id="only-compatible" type="checkbox" checked /> 只看适配</label>
         <span id="result-count" class="count"></span>
       </div>
     </div>
@@ -50,6 +58,7 @@
   <div id="toast" class="toast" hidden></div>
 
   <script src="data.js"></script>
+  <script src="semver-range.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

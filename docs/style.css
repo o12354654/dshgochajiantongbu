@@ -122,11 +122,24 @@ body {
   transition: border-color .15s, box-shadow .15s;
 }
 #search::placeholder { color: var(--muted); }
-#search:focus {
+#search:focus, #dsh-version:focus {
   outline: none;
   border-color: var(--ink);
   box-shadow: 0 0 0 3px rgba(0, 0, 0, .04);
 }
+#dsh-version {
+  flex: 0 1 260px;
+  min-width: 200px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+  background: var(--surface);
+  color: var(--ink);
+}
+#dsh-version::placeholder { color: var(--muted); }
+.compat-only { color: var(--muted); font-size: 13px; white-space: nowrap; cursor: pointer; display: flex; align-items: center; gap: 5px; }
 .count { color: var(--muted); font-size: 13px; white-space: nowrap; }
 
 .cards {
@@ -165,6 +178,17 @@ body {
   white-space: nowrap;
   flex: none;
 }
+.ver-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex: none;
+  border: 1px solid var(--line);
+}
+.ver-badge.ok { color: #2e7d32; border-color: #b7dfb9; background: #f0f8f0; }
+.ver-badge.bad { color: #c62828; border-color: #efb9b9; background: #fdf1f1; }
+.ver-badge.unknown { color: var(--muted); background: var(--soft); }
 .summary { margin: 0; color: var(--body); font-size: 13.5px; }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag {
@@ -188,6 +212,7 @@ body {
 .plugins .p-title { font-weight: 600; color: var(--ink); }
 .plugins .p-name { color: var(--muted); font-size: 12px; }
 .plugins .p-ver { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.card-meta { display: flex; gap: 14px; color: var(--muted); font-size: 12px; }
 .card-actions { display: flex; gap: 10px; margin-top: auto; padding-top: 8px; }
 .btn {
   flex: 1;
