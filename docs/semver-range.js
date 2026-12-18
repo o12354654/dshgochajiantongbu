@@ -3,7 +3,9 @@
  * 零依赖，浏览器和 Node 都能用。支持 npm 风格常用写法：
  *   >=0.2.0    1.2.3        ^1.2.0 的脱字符会被当作 >=1.2.0 <2.0.0 处理
  *   >=0.2.0-rc.2   空格=AND   || = OR
- * 预发布按 semver 基础规则：同主次补丁时，rc < 正式版；不同基础版本分别比较。
+ * 预发布按 node-semver 默认（includePrerelease=false）判定：版本带预发布时，
+ * 某个 OR 分组内必须含有同 major.minor.patch 且自身带预发布的 comparator，
+ * 该分组才允许这个预发布版本参与比较。与宿主 engines.dsh 判定保持一致。
  * 无法解析的范围返回 null（表示"无法判断"，UI 按不限处理）。
  */
 (function (root, factory) {
@@ -64,6 +66,13 @@
     return null
   }
 
+  // 取单个 comparator 解析后的目标版本（与 single 用同一套正则）
+  function targetOf(raw) {
+    const m = raw.trim().match(/^(>=|<=|>|<|=|\^)?\s*(.+)$/)
+    if (!m) return null
+    return parse(m[2])
+  }
+
   // 返回 true/false 满足，null 表示范围无法解析
   function satisfies(version, range) {
     if (!range || !String(range).trim()) return null
@@ -79,6 +88,17 @@
         const r = single(part, v)
         if (r === null) { ok = null; break }
         ok = ok && r
+      }
+      // 宿主 node-semver 在 includePrerelease=false 下的门槛：预发布版本还要
+      // 同一 OR 分组里存在「目标带预发布且同 major.minor.patch」的 comparator
+      // 才算命中。否则 0.3.1-rc.2 会被 >=0.3.0-alpha.1 <0.4.0-0 误判为兼容。
+      if (ok === true && v[3].length > 0) {
+        const sameTuplePre = parts.some(function (part) {
+          const t = targetOf(part)
+          return t && t[3].length > 0 &&
+            t[0] === v[0] && t[1] === v[1] && t[2] === v[2]
+        })
+        if (!sameTuplePre) ok = false
       }
       if (ok === true) anyTrue = true
       if (ok !== null) anyParsed = true

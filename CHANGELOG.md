@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.7 — 2026-12-19
+
+### 修复
+- 版本范围比较器补齐宿主 node-semver 默认（`includePrerelease=false`）的同元组预发布门槛：此前把 `0.3.1-rc.2` 这类跨元组预发布误判为兼容，方案市场网页的版本过滤也会跟着选错
+
+### 工程
+- 新增 `npm run check:engines`：用 14 项实测矩阵锁定 `engines.dsh` 判定，判定逻辑复用方案市场同一份 `semver-range.js`
+- `prepublishOnly` 挂上该自检，范围被改坏时 `npm publish` 直接拦下
+
 ## 0.6.6 — 2026-12-16
 
 ### 修复

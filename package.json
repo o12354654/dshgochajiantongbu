@@ -1,11 +1,13 @@
 {
   "name": "dsh-go-plugin-sync",
-  "version": "0.6.6",
+  "version": "0.6.7",
   "type": "module",
   "license": "MIT",
   "main": "lib/index.js",
   "scripts": {
-    "build:site": "node scripts/build-site.cjs"
+    "build:site": "node scripts/build-site.cjs",
+    "check:engines": "node scripts/check-engines.cjs",
+    "prepublishOnly": "npm run check:engines"
   },
   "dsh": {
     "bundle": {
