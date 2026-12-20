@@ -13,7 +13,7 @@
  *   2. 默认同级目录 ../dsh-plugin-program-center
  * 读取其中 solutions/index.yml（行业）与 solutions/*\/*.json（方案权威数据）。
  *
- * 用法：node scripts/build-site.js [program-center 目录]（或 npm run build -- <目录>）
+ * 用法：node scripts/build-site.cjs [program-center 目录]（或 npm run build -- <目录>）
  */
 'use strict';
 

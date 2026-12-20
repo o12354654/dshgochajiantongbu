@@ -120,13 +120,13 @@ Windows 上同步码和清单文件都能用来安装；安装任务由 Node 直
 node "$DSH_HOME/skills/dsh-go-plugin/kit/bin/check.mjs" . --load
 ```
 
-发布前再跑一次版本范围自检，确认 `engines.dsh` 对承诺的每个 DSH 版本判定都与宿主一致：
+发布前再跑一次版本范围自检，确认 `engines.dsh` 对承诺的每个 DSH 版本在严格徽章口径下判定都符合矩阵：
 
 ```sh
 npm run check:engines
 ```
 
-`prepublishOnly` 已挂上这条命令，范围被改坏时 `npm publish` 会直接拦下。自检的判定逻辑与方案市场过滤共用 `docs/semver-range.js` 这一份实现，避免两把尺子。
+`prepublishOnly` 已挂上这条命令，范围被改坏时 `npm publish` 会直接拦下。自检的判定逻辑与方案市场网页徽章、面板筛选共用 `docs/semver-range.js` 这一份实现，避免两把尺子。注意这与宿主实际安装判定是两套口径：宿主按 `includePrerelease=true` 判定 `engines.dsh`，无 `engines` 时才回退查 `@deepseek-ai/dsh*` peer。
 
 ---
 

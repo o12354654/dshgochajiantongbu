@@ -1,10 +1,13 @@
 #!/usr/bin/env node
 'use strict'
 
-// 发布前自检：确认 package.json 的 engines.dsh 范围在宿主 node-semver 默认
-// （includePrerelease=false）下，对本插件承诺的每个 DSH 版本判定都符合预期。
-// 判定逻辑复用 docs/semver-range.js 的唯一真源，避免两把尺子；预期值取自
-// 宿主真实 semver 实测矩阵，改动范围时若破坏任一承诺，本脚本非零退出。
+// 发布前自检：确认 package.json 的 engines.dsh 范围在「严格徽章口径」下，
+// 对本插件承诺的每个 DSH 版本判定都符合预期矩阵。
+// 判定逻辑复用 docs/semver-range.js 的唯一真源，与方案市场网页徽章、面板
+// 筛选同一把尺子（含同元组预发布门槛，等价于 node-semver 的
+// includePrerelease=false）。注意这与宿主真实安装判定是两套口径——宿主
+// 按 includePrerelease=true 判定 engines.dsh（无 engines 才回退 peer），
+// 本脚本锁定的是徽章口径的承诺矩阵，改动范围破坏任一承诺即非零退出。
 
 const fs = require('node:fs')
 const path = require('node:path')
